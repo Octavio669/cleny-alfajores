@@ -287,11 +287,9 @@ main:focus,section:focus,.drawer:focus{outline:none}
 .custom__precio{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 12px;margin:28px auto 0;text-align:center;font-weight:600;font-size:1.08rem} .custom__precio b{font:400 2rem/1.1 var(--head)} .custom__precio i{font-style:normal;color:var(--taupe)} @media(max-width:479px){.custom__precio{flex-direction:column;align-items:center}.custom__precio i{display:none}}
 .custom__precio+.custom__precio{margin-top:12px}
 /* compra por unidad */
-.price small{margin-left:8px;font:600 .9rem var(--body)} .compra{display:grid;gap:10px;justify-items:center;margin:0 auto 12px;max-width:300px} .compra .ctl{width:100%} .compra .price{font-size:2.2rem} #addFlavor{width:100%;max-width:300px}
+.price small{margin-left:8px;font:600 .9rem var(--body)}
 .head .solo{margin-top:8px} .solo .link,.custom__mini .link{min-height:44px;padding:0 4px;color:inherit;font-weight:700;font-size:inherit}
 .custom__mini{margin:16px 0 0;text-align:center}
-.compra .step{display:flex;justify-content:space-between;width:100%;min-height:46px}
-@media(min-width:960px){.info .compra{margin-left:0;justify-items:start}}
 /* empaque */
 .empaque{background:#fff;padding:0 20px 72px} .empaque__in{max-width:1040px;margin:0 auto;display:grid;overflow:hidden;border-radius:var(--r);background:var(--ivory)} .empaque img{width:100%;height:100%;object-fit:cover} .empaque__in>div{padding:28px 24px 32px} .empaque h2{font-size:clamp(2.2rem,9vw,3.4rem)} .empaque p{margin:12px 0 0;max-width:42ch;font-size:1.05rem}
 @media(min-width:760px){.empaque{padding:0 4vw 88px}.empaque__in{grid-template-columns:1fr 1.1fr;align-items:center}.empaque__in>div{padding:40px 48px}}
@@ -354,13 +352,12 @@ main:focus,section:focus,.drawer:focus{outline:none}
   </section>
 
   <section class="flavors" id="sabores" aria-label="Sabores" data-en-label="Flavors">
-    <header class="head reveal"><h2 data-en="Choose your flavors">Elige tus sabores</h2><p data-en="Buy them individually or add them to your box.">Llévalos por unidad o agrégalos a tu caja.</p></header>
+    <header class="head reveal"><h2 data-en="Choose your flavors">Elige tus sabores</h2><p data-en="Swipe, peek inside and add them to your box.">Desliza, míralos por dentro y agrégalos a tu caja.</p></header>
     <div class="show">
       <div class="stage" id="stage"><p class="counter"><b id="cIdx">01</b> / <span id="cTot"></span></p><div id="slides"></div><p class="hint" id="hint" aria-hidden="true"></p></div>
       <div class="info" id="info">
         <h3 id="fName"></h3><ul class="tags" id="fTags"></ul><p id="fDesc"></p>
-        <div class="compra"><div id="fPrice"></div><div class="ctl" id="fCtl"></div></div>
-        <div><button class="btn btn--linea" id="addFlavor" type="button" data-en="Add to my box">Agregar a mi caja</button><p class="boxline" id="boxLine"></p></div>
+        <div><button class="btn btn--cacao" id="addFlavor" type="button" data-en="Add to my box">Agregar a mi caja</button><p class="boxline" id="boxLine"></p></div>
       </div>
       <div class="dots" id="dots" role="group" aria-label="Ir a un sabor" data-en-label="Go to a flavor"></div>
     </div>
@@ -449,7 +446,7 @@ main:focus,section:focus,.drawer:focus{outline:none}
   <header class="drawer__head"><h2 data-en="Your order">Tu pedido</h2><button class="x" id="cartClose" type="button" aria-label="Cerrar" data-en-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
   <div class="drawer__body">
     <div id="boxBlock"></div><ul class="cart-list" id="cartList"></ul>
-    <div class="vacio" id="vacio"><img data-m="h-alfajor" alt="" width="732" height="623"><p><strong data-en="Your order is empty">Tu pedido está vacío</strong><span data-en="Add individual alfajores or build a box.">Agrega alfajores por unidad o arma una caja.</span></p><a class="btn btn--oro" href="#sabores" data-close data-en="See flavors">Ver sabores</a></div>
+    <div class="vacio" id="vacio"><img data-m="h-alfajor" alt="" width="732" height="623"><p><strong data-en="Your order is empty">Tu pedido está vacío</strong><span data-en="Add individual alfajores or build a box.">Agrega alfajores por unidad o arma una caja.</span></p><a class="btn btn--oro" href="#menu" data-close data-en="See the menu">Ver el menú</a></div>
     <form class="checkout" id="checkout" novalidate>
       <fieldset class="modo"><legend data-en="Who is it for?">¿Para quién es?</legend>
         <label><input type="radio" name="modo" value="propio" checked><span data-en="For me">Para mí</span></label>
@@ -494,10 +491,10 @@ const BOXES = [
   { size: 10, price: "Consultar", text: ["Para compartir o regalar", "To share or to give"] },
 ];
 
-// "price" = precio de cada alfajor suelto, por unidad.
+// "price" = precio en "Alfajores por unidad". El tradicional no lleva: se vende en la tarjeta del Maxialfajor.
 // "inside" = segunda foto que aparece al tocar el alfajor en el carrusel
 const FLAVORS = [
-  { id: "coco", price: 5, name: ["Tradicional con coco", "Traditional with coconut"], img: "c-trad", tags: [["El más vendido", "Best seller"], ["Coco", "Coconut"]], short: ["El clásico con borde de coco", "The classic, with a coconut edge"], desc: ["Tapas suaves, caramel spread y el borde cubierto de coco.", "Soft cookies, caramel spread and an edge covered in coconut."] },
+  { id: "coco", name: ["Tradicional con coco", "Traditional with coconut"], img: "c-trad", tags: [["El más vendido", "Best seller"], ["Coco", "Coconut"]], short: ["El clásico con borde de coco", "The classic, with a coconut edge"], desc: ["Tapas suaves, caramel spread y el borde cubierto de coco.", "Soft cookies, caramel spread and an edge covered in coconut."] },
   { id: "choco-pistacho", price: 7, name: ["Chocolate y pistacho", "Chocolate & pistachio"], img: "chopis", inside: "chopis2", tags: [["Bañado en chocolate", "Chocolate dipped"], ["Pistacho", "Pistachio"]], short: ["Bañado en chocolate", "Chocolate dipped"], desc: ["Caramel spread con pistachos enteros, baño de chocolate y lluvia de pistacho.", "Caramel spread with whole pistachios, dipped in chocolate and sprinkled with pistachio."] },
   { id: "choco-nuez", price: 7, name: ["Chocolate y nuez", "Chocolate & walnut"], img: "chonuez", inside: "chonuez2", tags: [["Bañado en chocolate", "Chocolate dipped"], ["Nuez", "Walnut"]], short: ["Bañado en chocolate", "Chocolate dipped"], desc: ["Caramel spread con trozos de nuez, baño de chocolate y una nuez coronándolo.", "Caramel spread with walnut pieces, dipped in chocolate and topped with a walnut."] },
   { id: "pistacho", price: 7, name: ["Pistacho crocante", "Crunchy pistachio"], img: "pistc", inside: "pistc2", tags: [["Borde crocante", "Crunchy edge"], ["Pistacho", "Pistachio"]], short: ["Borde de pistacho troceado", "Chopped pistachio edge"], desc: ["Corazón de pistachos, caramel spread y el borde rebozado en pistacho troceado.", "A pistachio center, caramel spread and an edge rolled in chopped pistachio."] },
@@ -513,7 +510,7 @@ const CATEGORIES = [
 ];
 
 const PRODUCTS = [
-  { id: "suelto", name: ["Alfajores por unidad", "Individual alfajores"], category: "alfajores", size: GENERAL, price: 7, cada: true, imgs: ["c-trad"], wide: true, options: FLAVORS, desc: ["Elige el sabor y cuántos quieres, sin armar una caja. Tradicional $5, los demás sabores $7.", "Pick a flavor and how many you want, no box needed. Traditional $5, all other flavors $7."] },
+  { id: "suelto", name: ["Alfajores por unidad", "Individual alfajores"], category: "alfajores", size: GENERAL, price: 7, cada: true, imgs: ["chopis"], wide: true, options: FLAVORS.filter((f) => f.price), desc: ["Elige el sabor y cuántos quieres, sin armar una caja.", "Pick a flavor and how many you want, no box needed."] },
   { id: "maxi", name: ["Maxialfajor tradicional", "Traditional Maxialfajor"], size: MAXI, category: "alfajores", tag: ["El más vendido", "Best seller"], price: 5, packs: [{ q: 1, price: 5, text: ["1 Maxialfajor", "1 Maxialfajor"] }, { q: 2, price: 9, text: ["2 Maxialfajores", "2 Maxialfajores"] }], imgs: ["c-trad"], ancha: true, desc: ["El alfajor de siempre: tapas suaves de maicena, caramel spread y borde de coco.", "The all-time classic: soft cornstarch cookies, caramel spread and a coconut edge."] },
   { id: "capas-coco", name: ["Torta de capas y coco", "Coconut Layer Cake"], category: "tortas", price: "Consultar", imgs: ["c-capas"], wide: true, options: [{ id: "entera", name: ["Entera", "Whole cake"] }, { id: "porcion", name: ["En porciones", "By the slice"] }], desc: ["Capas rellenas de caramel spread, coco y mini alfajores, con una flor de coco al centro. Entera o en porciones.", "Layers filled with caramel spread, coconut and mini alfajores, with a coconut flower in the center. Whole or by the slice."] },
   { id: "mini", name: ["Mini Alfajorcitos", "Mini Alfajorcitos"], category: "alfajores", tag: ["Sin personalización", "No customization"], size: MINI, price: 97.5, packs: [{ q: 1, u: 50, price: 97.5, text: ["50 Mini Alfajorcitos", "50 Mini Alfajorcitos"] }, { q: 2, u: 100, price: 195, text: ["100 Mini Alfajorcitos", "100 Mini Alfajorcitos"] }, { q: 3, u: 150, price: 292.5, text: ["150 Mini Alfajorcitos", "150 Mini Alfajorcitos"] }], options: [{ id: "50", n: 1, name: ["50 unidades", "50 units"] }, { id: "100", n: 2, name: ["100 unidades", "100 units"] }, { id: "150", n: 3, name: ["150 unidades", "150 units"] }], imgs: ["c-mini", "c-mini2"], ancha: true, desc: ["Para la mesa dulce de tu evento: masa de maicena y caramel spread, cada uno en su capacillo.", "For your event's dessert table: cornstarch dough and caramel spread, each in its own paper cup."] },
@@ -687,9 +684,6 @@ function hint() {
   const f = FLAVORS[cur]; $("#hint").classList.toggle("is-off", !f.inside);
   if (f.inside) $("#hint").textContent = slides[cur].classList.contains("is-inside") ? L("Tócalo para verlo por fuera", "Tap to see the outside") : L("Tócalo para verlo por dentro", "Tap to see inside");
 }
-function unidad() { // precio y botón para llevar este sabor suelto
-  const f = FLAVORS[cur], p = prodById.suelto; $("#fPrice").innerHTML = priceTag(p, f.id); $("#fCtl").innerHTML = ctl(p, f.id);
-}
 function show(i, first) {
   const n = FLAVORS.length; cur = (i + n) % n;
   slides.forEach((s, k) => {
@@ -698,7 +692,7 @@ function show(i, first) {
     s.tabIndex = on ? 0 : -1; s.setAttribute("aria-hidden", !on);
   });
   $$("#dots button").forEach((d, k) => d.setAttribute("aria-current", k === cur));
-  const f = FLAVORS[cur]; unidad();
+  const f = FLAVORS[cur];
   $("#cIdx").textContent = String(cur + 1).padStart(2, "0"); $("#fName").textContent = tx(f.name); $("#fDesc").textContent = tx(f.desc);
   $("#fTags").innerHTML = [...f.tags, GENERAL].map((t) => `<li>${esc(tx(t))}</li>`).join(""); hint();
   if (!first) { const el = $("#info"); el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); }
@@ -818,10 +812,10 @@ function flyCart(img) { // la foto del producto viaja a "Tu pedido"
   const x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - w / 2, x1 = b.left + b.width / 2 - w / 2, y1 = b.top + b.height / 2 - w / 2;
   run(el, [{ transform: `translate(${x0}px,${y0}px)` }, { transform: `translate(${x1}px,${y1}px) scale(.12)`, opacity: .5 }], { duration: 620, easing: "cubic-bezier(.5,-.15,.6,1)" }).then(() => { el.remove(); pop($("#cartOpen")); });
 }
-function setQty(k, d, card, foto) {
+function setQty(k, d, card) {
   const q = (st.cart[k] || 0) + d; if (q <= 0) delete st.cart[k]; else st.cart[k] = Math.min(99, q);
   render();
-  if (d > 0 && card) { const { p, opt } = parse(k); flyCart(foto || $(".fotos img", card)); toast(L(`${nombre(p, opt)} agregado a tu pedido`, `${nombre(p, opt)} added to your order`)); }
+  if (d > 0 && card) { const { p, opt } = parse(k); flyCart($(".fotos img", card)); toast(L(`${nombre(p, opt)} agregado a tu pedido`, `${nombre(p, opt)} added to your order`)); }
 }
 
 /* ---------- pintar ---------- */
@@ -851,7 +845,7 @@ function render(deferBadge) {
     $(".ctl", el).innerHTML = q ? `<div class="step"><button type="button" data-less="${id}" aria-label="${L("Quitar un", "Remove one")} ${nm}">−</button><span>${q}</span><button type="button" data-more="${id}" aria-label="${L("Agregar un", "Add one")} ${nm}">+</button></div>` : `<button type="button" class="mas" data-more="${id}" aria-label="${L("Agregar", "Add")} ${nm}">+</button>`;
     if (key) $("[data-more]", el).focus({ preventScroll: true });
   });
-  cards(); unidad();
+  cards();
   $("#boxBlock").innerHTML = st.done.map((b, i) => boxCard(b, i)).join("") + (n ? boxCard(st, 0, true) : "");
   $("#cartList").innerHTML = Object.entries(st.cart).map(([k, q]) => {
     const { p, opt } = parse(k), u = priceOf(p, opt), sub = subtotal(p, opt, q);
@@ -871,11 +865,7 @@ document.addEventListener("click", (e) => {
   if (d.more) addToBox(d.more, t.closest(".fila") && $(".disc", t.closest(".fila")));
   else if (d.less) removeAt(st.items.lastIndexOf(d.less));
   else if (d.slot) removeAt(+d.slot);
-  else if (d.k) {
-    const enCarrusel = t.closest("#fCtl"); if (enCarrusel) detener();
-    setQty(d.k, +d.q, enCarrusel || t.closest(".card"), enCarrusel && $(".disc", slides[cur]));
-    if (enCarrusel) $('#fCtl [data-q="1"]').focus({ preventScroll: true });
-  }
+  else if (d.k) setQty(d.k, +d.q, t.closest(".card"));
   else if (d.del) { delete st.cart[d.del]; render(); }
   else if (d.delbox) { if (d.delbox === "cur") st.items = []; else st.done.splice(+d.delbox, 1); render(); }
   else if ("close" in d) closeCart();
