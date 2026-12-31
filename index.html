@@ -166,7 +166,7 @@ main:focus,section:focus,.drawer:focus{outline:none}
 .card__body{flex:1;display:flex;flex-direction:column;padding:14px} .card h3{font-size:1.28rem;letter-spacing:0} .card p{margin:7px 0 12px;color:var(--mocha);font-size:.91rem;line-height:1.42}
 .card__foot{margin-top:auto;display:grid;gap:10px} .price{font-family:var(--head);font-size:1.5rem} .price--ask{justify-self:start;font:700 .88rem var(--body);background:var(--ivory);box-shadow:inset 0 0 0 1px var(--blush);padding:5px 12px;border-radius:99px}
 .add{width:100%;min-height:46px;border:0;border-radius:99px;background:var(--mocha);color:var(--ivory);font-weight:700;font-size:.94rem} .add:hover{filter:brightness(1.08)} .card .step{justify-content:space-between;width:100%;min-height:46px}
-.card select{width:100%;min-height:46px;padding:0 28px 0 12px;border-radius:12px;border:1px solid var(--linea);font:600 16px var(--body);color:var(--mocha);-webkit-appearance:none;appearance:none;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237e675a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center/11px}
+.card select,.mixta select{width:100%;min-height:46px;padding:0 28px 0 12px;border-radius:12px;border:1px solid var(--linea);font:600 16px var(--body);color:var(--mocha);-webkit-appearance:none;appearance:none;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237e675a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center/11px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.filters{justify-content:center}.card__body{padding:18px}.card h3{font-size:1.5rem}.card p{font-size:.97rem}.card--wide,.card--ancha{grid-column:auto}}
 @media(min-width:1000px){.card--wide{grid-column:span 2;display:grid;grid-template-columns:1.1fr 1fr}.card--wide .card__body{justify-content:center;padding:32px}.card--wide .card__foot{margin-top:8px}.card--wide h3{font-size:2.3rem}.card--wide p{font-size:1.05rem}}
 .temporada{max-width:1180px;margin:22px auto 0;padding:18px 22px;border-radius:var(--r);background:#fff;border:1px solid var(--blush);color:var(--mocha)} .temporada strong{display:block;color:var(--mocha);font-size:1.05rem}
@@ -283,6 +283,7 @@ main:focus,section:focus,.drawer:focus{outline:none}
 .aviso48{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:0 auto 14px;padding:12px 20px 12px 12px;border-radius:26px;background:var(--rosa2);border:1.5px solid var(--blush);font-weight:700;line-height:1.35;text-align:left;text-wrap:balance} .aviso48 svg{flex:none;width:34px;height:34px;padding:6px;border-radius:50%;background:#fff;fill:none;stroke:var(--mocha);stroke-width:2;stroke-linecap:round;stroke-linejoin:round} .checkout .aviso48{margin:0;width:100%;font-size:.94rem}
 .card[data-id=redonda] .card__media{background:#fff} .card[data-id=redonda] .fotos img{object-fit:contain}
 .card .nota-card{margin:0 0 14px;padding:12px 14px;border-radius:var(--r-sm);background:var(--rosa1);border:1.5px solid var(--blush);font-weight:700;line-height:1.35;text-wrap:balance}
+.mixta__max{margin:0 0 16px;padding:12px 18px;border-radius:var(--r-sm);background:var(--rosa1);border:1.5px solid var(--blush);font-weight:700} .mixta__sel{width:100%;display:grid;gap:12px;text-align:left}
 .sabor{display:grid;gap:4px;font-weight:600;font-size:.9rem}
 @media(min-width:700px) and (max-width:999px){.card[data-id=flor-coco],.card[data-id=pucada],.card[data-id=corona-navidad]{grid-column:span 2}}
 /* fondo rosado continuo: del arco de la pantalla principal hasta "Elige tus sabores" */
@@ -387,7 +388,8 @@ body,.aviso48,.mesa__arco,.marca,.custom,.trust,.flavors{background:var(--rosa1)
       <div class="mixta__info">
         <h2 id="boxT" data-en="Mixed Box of 9 alfajores">Box Mixta de 9 alfajores</h2>
         <p class="mixta__sub" data-en="2.1 in · Made and filled with lots of love">2.1 pulgadas · Hechos y rellenos con mucho amor</p>
-        <ul class="mixta__lista" aria-label="Contenido de la caja" data-en-label="What's in the box"><li><b>2</b><span data-en="Chocolate">Chocolate</span></li><li><b>3</b><span data-en="Traditional">Tradicionales</span></li><li><b>2</b><span data-en="Pistachio">Pistacho</span></li><li><b>2</b><span data-en="Walnut">Nuez</span></li></ul>
+        <p class="mixta__max" data-en="Choose up to 3 flavors.">Elige máximo 3 sabores.</p>
+        <div class="mixta__sel" id="boxSel"></div>
         <p class="mixta__precio" id="boxPrecio">$55</p>
         <button class="btn btn--oro" id="addBox" type="button" data-en="Add to cart">Agregar al carrito</button>
         <p class="mixta__en" id="boxEn" hidden><span data-en="In your order:">En tu pedido:</span> <b id="boxN"></b> · <button type="button" class="link" id="boxVer" data-en="See my order">Ver mi pedido</button></p>
@@ -515,18 +517,18 @@ const CATEGORIES = [
   { id: "tortas", label: ["Tortas", "Cakes"] }, { id: "cajas", label: ["Cajas", "Boxes"] }, { id: "temporada", label: ["Temporada", "Seasonal"] },
 ];
 
-// "tabla" = muestra el precio de cada opción; "dos" = se eligen hasta 2 sabores de esa lista
+// "tabla" = muestra el precio de cada opción; "dos" = se eligen sabores de esa lista ("max" = cuántos, si no se pone son 2; "def" = los marcados al abrir)
 // "aviso" = nota destacada en la tarjeta; "deco" = decoración a elegir (la segunda usa las opciones "mini+...")
 // "carrito" = botón "Agregar al carrito"; "consulta" = agrega el enlace "Consultar precio" por WhatsApp
 const PRODUCTS = [
   { id: "suelto", name: ["Alfajores por unidad", "Individual alfajores"], category: "alfajores", size: GENERAL, price: 7, cada: true, imgs: ["chopis"], wide: true, options: FLAVORS.filter((f) => f.price), desc: ["Elige el sabor y cuántos quieres, sin armar una caja.", "Pick a flavor and how many you want, no box needed."] },
   { id: "maxi", name: ["Maxialfajor tradicional", "Traditional Maxialfajor"], size: MAXI, category: "alfajores", tag: ["El más vendido", "Best seller"], price: 5, packs: [{ q: 1, price: 5, text: ["1 Maxialfajor", "1 Maxialfajor"] }, { q: 2, price: 9, text: ["2 Maxialfajores", "2 Maxialfajores"] }], imgs: ["c-trad"], ancha: true, desc: ["El alfajor de siempre: tapas suaves de maicena, caramel spread y borde de coco.", "The all-time classic: soft cornstarch cookies, caramel spread and a coconut edge."] },
-  { id: "sin-coco", name: ["Tradicional sin coco", "Traditional (no coconut)"], size: GENERAL, category: "alfajores", price: "Consultar", imgs: ["sincoco"], ancha: true, desc: ["Dos galletas de maicena con abundante relleno y azúcar impalpable, sin coco en el borde.", "Two cornstarch biscuits filled with rich caramel and dusted with powdered sugar, without coconut."] },
-  { id: "box-trad", name: ["Box de alfajores tradicionales", "Traditional alfajores box"], category: "cajas", price: "Consultar", carrito: true, consulta: true, imgs: ["box-trad"], desc: ["Alfajores tradicionales con borde de coco, hechos y rellenos con mucho amor.", "Traditional alfajores with coconut edge, made and filled with lots of love."] },
+  { id: "sin-coco", name: ["Tradicional sin coco", "Traditional (no coconut)"], size: GENERAL, category: "alfajores", price: 5, cada: true, imgs: ["sincoco"], ancha: true, desc: ["Dos galletas de maicena con abundante relleno y azúcar impalpable, sin coco en el borde.", "Two cornstarch biscuits filled with rich caramel and dusted with powdered sugar, without coconut."] },
+  { id: "box-trad", name: ["Box de alfajores tradicionales", "Traditional alfajores box"], category: "cajas", price: 40, carrito: true, imgs: ["box-trad"], desc: ["Alfajores tradicionales con borde de coco, hechos y rellenos con mucho amor.", "Traditional alfajores with coconut edge, made and filled with lots of love."] },
   { id: "conitos", name: ["Box de 6 conitos de chocolate", "Box of 6 chocolate cones"], category: "cajas", price: 18, carrito: true, imgs: ["conitos"], desc: ["Deliciosos conitos bañados en chocolate.", "Delicious chocolate-covered cones."] },
   { id: "capas-coco", name: ["Torta de capas y coco", "Coconut Layer Cake"], category: "tortas", price: "Consultar", imgs: ["c-capas"], wide: true, options: [{ id: "entera", name: ["Entera", "Whole cake"] }, { id: "porcion", name: ["En porciones", "By the slice"] }], desc: ["Capas rellenas de caramel spread, coco y mini alfajores, con una flor de coco al centro. Entera o en porciones.", "Layers filled with caramel spread, coconut and mini alfajores, with a coconut flower in the center. Whole or by the slice."] },
   { id: "mini", name: ["Mini Alfajorcitos", "Mini Alfajorcitos"], category: "alfajores", tag: ["Sin personalización", "No customization"], size: MINI, price: 97.5, packs: [{ q: 1, u: 50, price: 97.5, text: ["50 Mini Alfajorcitos", "50 Mini Alfajorcitos"] }, { q: 2, u: 100, price: 195, text: ["100 Mini Alfajorcitos", "100 Mini Alfajorcitos"] }, { q: 3, u: 150, price: 292.5, text: ["150 Mini Alfajorcitos", "150 Mini Alfajorcitos"] }], options: [{ id: "50", n: 1, name: ["50 unidades", "50 units"] }, { id: "100", n: 2, name: ["100 unidades", "100 units"] }, { id: "150", n: 3, name: ["150 unidades", "150 units"] }], imgs: ["c-mini", "c-mini2"], ancha: true, desc: ["Para la mesa dulce de tu evento: masa de maicena y caramel spread, cada uno en su capacillo.", "For your event's dessert table: cornstarch dough and caramel spread, each in its own paper cup."] },
-  { id: "redonda", name: ["Box redonda de 4 alfajores", "Round box of 4 alfajores"], category: "cajas", price: 30, carrito: true, dos: SABORES, ancha: true, imgs: ["box-redonda"], desc: ["Ideal si no quieres tantos. Puedes elegir máximo 2 sabores.", "Ideal if you don't want too many. Choose up to 2 flavors."] },
+  { id: "redonda", name: ["Box redonda de 4 alfajores", "Round box of 4 alfajores"], category: "cajas", price: 30, carrito: true, dos: SABORES, def: ["choco-pistacho", "pistacho"], ancha: true, imgs: ["box-redonda"], desc: ["Ideal si no quieres tantos. Puedes elegir máximo 2 sabores.", "Ideal if you don't want too many. Choose up to 2 flavors."] },
   { id: "box-5", name: ["Box de 5 alfajores tradicionales", "Box of 5 traditional alfajores"], category: "cajas", price: 25, carrito: true, ancha: true, imgs: ["box-cinco"], desc: ["La opción ideal si no quieres tantos. Incluye 5 alfajores tradicionales con borde de coco.", "The ideal option if you don't want too many. Includes 5 traditional alfajores with coconut edge."] },
   { id: "logo", name: ["Alfajores con tu logo", "Alfajores with your logo"], category: "personalizados", price: 140, packs: [{ q: 1, u: 50, price: 140, text: ["50 alfajores personalizados (con logo incluido)", "50 custom alfajores (logo included)"] }, { q: 2, u: 100, price: 260, text: ["100 alfajores personalizados (con logo incluido)", "100 custom alfajores (logo included)"] }, { q: 3, u: 150, price: 390, text: ["150 alfajores personalizados (con logo incluido)", "150 custom alfajores (logo included)"] }], options: [{ id: "50", n: 1, name: ["50 unidades", "50 units"] }, { id: "100", n: 2, name: ["100 unidades", "100 units"] }, { id: "150", n: 3, name: ["150 unidades", "150 units"] }], imgs: ["c-logo2", "c-logo", "c-logo3", "c-logo4"], ancha: true, desc: ["Tu logo o diseño comestible sobre cada alfajor. Para empresas, eventos y aniversarios.", "Your edible logo or design on every alfajor. For businesses, events and anniversaries."] },
   { id: "flor-coco", name: ["Flor de coco", "Coconut flower"], category: "tortas", price: 25, tabla: true, wide: true, imgs: ["c-coco"], options: [{ id: "p4", name: ["4 pulgadas · 2 porciones", "4 inches · 2 servings"], price: 25 }, { id: "p6", name: ["6 pulgadas · 4-6 porciones", "6 inches · 4-6 servings"], price: 45 }, { id: "p8", name: ["8 pulgadas · 8-10 porciones", "8 inches · 8-10 servings"], price: 60 }].flatMap((o) => [o, { ...o, id: "mini+" + o.id, oculta: true, name: [o.name[0] + ", con mini alfajorcitos en lugar de la flor de coco", o.name[1] + ", with mini alfajores instead of the coconut flower"] }]), deco: [["Flor de coco", "Coconut flower"], ["Mini alfajorcitos", "Mini alfajores"]], aviso: ["¿No quieres la flor de coco? Puedes sustituirla por mini alfajorcitos.", "Don't want the coconut flower? You can substitute it with mini alfajores."], desc: ["Torta alfajor de tres capas de masa de maicena con caramel spread y una flor de coco encima. Elige el tamaño.", "Three-layer cornstarch alfajor cake with caramel spread and a coconut flower on top. Choose your size."] },
@@ -534,7 +536,7 @@ const PRODUCTS = [
   { id: "flor", name: ["Alfajor con flor comestible", "Alfajor with edible flower"], size: GENERAL, category: "alfajores", price: 6, imgs: ["c-flor"], ancha: true, desc: ["Flor comestible natural, caramel spread y coco, en su sobre con sello de corazón. Individual.", "Natural edible flower, caramel spread and coconut, in a pouch with a heart seal. Individual."] },
   { id: "fiesta", name: ["Alfajores para fiestas", "Party alfajores"], category: "personalizados", price: "Consultar", imgs: ["c-fiesta"], desc: ["Con el nombre y el diseño de tu fiesta, y un borde de brillo dorado.", "With your party's name and design, and a golden shimmer edge."] },
   { id: "cupula", name: ["Alfajor en cúpula", "Alfajor in a dome"], category: "personalizados", price: "Consultar", imgs: ["c-cupula"], desc: ["Individual, en cúpula transparente con base dorada. Un detalle para cada invitado.", "Individually packed in a clear dome with a golden base. A favor for every guest."] },
-  { id: "caja-mixta", name: ["Box Mixta de 9 alfajores", "Mixed Box of 9 alfajores"], size: GENERAL, category: "cajas", price: 55, imgs: ["c-mixta"], ancha: true, desc: ["2 de chocolate, 3 tradicionales, 2 de pistacho y 2 de nuez.", "2 chocolate, 3 traditional, 2 pistachio and 2 walnut."] },
+  { id: "caja-mixta", name: ["Box Mixta de 9 alfajores", "Mixed Box of 9 alfajores"], size: GENERAL, category: "cajas", price: 55, imgs: ["c-mixta"], carrito: true, ancha: true, max: 3, def: ["tradicional", "chocolate", "pistacho"], dos: [{ id: "tradicional", name: ["Tradicional", "Traditional"] }, { id: "chocolate", name: ["Chocolate", "Chocolate"] }, { id: "pistacho", name: ["Pistacho", "Pistachio"] }, { id: "nuez", name: ["Nuez", "Walnut"] }], desc: ["9 alfajores surtidos. Elige máximo 3 sabores.", "9 assorted alfajores. Choose up to 3 flavors."] },
   { id: "caja-10", name: ["Caja de 10 alfajores", "Box of 10 alfajores"], size: GENERAL, category: "cajas", price: 35, imgs: ["c-diez", "c-diez2"], desc: ["Tradicionales con y sin coco, y decorados con flores de pistacho y almendras.", "Traditional with and without coconut, plus some decorated with pistachio and almond flowers."] },
   { id: "torta", name: ["Torta alfajor", "Alfajor cake"], category: "tortas", price: 35, imgs: ["c-torta2"], options: [{ id: "entera", name: ["Entera", "Whole cake"], price: 35 }, { id: "porcion", name: ["En porciones", "By the slice"], price: "Consultar" }], desc: ["Un alfajor gigante relleno de caramel spread y coronado con 10 mini alfajores. Entera (6 pulgadas) o en porciones.", "A giant alfajor filled with caramel spread and topped with 10 mini alfajores. Whole (6 inches) or by the slice."] },
   { id: "pucada", name: ["Torta pucada", "Pucada cake"], category: "tortas", price: 45, imgs: ["torta-pucada"], ancha: true, desc: ["Torta alfajor cubierta de coco, con copos de caramel spread y mini alfajores encima.", "Alfajor cake covered in coconut, topped with caramel spread and mini alfajores."] },
@@ -559,12 +561,13 @@ const label = (p) => (isNum(p) ? money(p) : L("Consultar", "Ask for price"));
 const optOf = (p, id) => {
   if (!p.dos) return (p.options || []).find((o) => o.id === id);
   const f = String(id || "").split("+").map((x) => p.dos.find((o) => o.id === x)); // "sabor" o "sabor+sabor"
-  return f.length <= 2 && f.every(Boolean) ? { id, name: [0, 1].map((k) => f.map((o) => o.name[k]).join(" + ")) } : undefined;
+  return f.length <= (p.max || 2) && f.every(Boolean) ? { id, name: [0, 1].map((k) => f.map((o) => o.name[k]).join(" + ")) } : undefined;
 };
 const elegida = (card) => { // opción marcada en la tarjeta
-  const v = $$("select", card).map((x) => x.value).filter(Boolean);
-  return v.length < 2 ? v[0] : v[0] === v[1] ? v[0] : v.sort().join("+");
+  const v = [...new Set($$("select", card).map((x) => x.value).filter(Boolean))]; // el mismo sabor repetido cuenta una vez
+  return v.length < 2 ? v[0] : v.sort().join("+");
 };
+const selSabores = (p, antes) => Array.from({ length: p.max || 2 }, (_, n) => `<label class="sabor"><span>${L("Sabor", "Flavor")} ${n + 1}</span><select name="${n}">${n ? `<option value="">${p.max > 2 ? L("Sin otro sabor", "No other flavor") : L("Solo un sabor", "Just one flavor")}</option>` : ""}${p.dos.map((o) => `<option value="${o.id}"${(antes[p.id + n] ?? p.def[n]) === o.id ? " selected" : ""}>${esc(tx(o.name))}</option>`).join("")}</select></label>`).join("");
 const priceOf = (p, opt) => { const o = optOf(p, opt); return o && o.price !== undefined ? o.price : p.price; };
 function subtotal(p, opt, q) { // null = por consultar
   const m = optOf(p, opt); if (m && m.n) q *= m.n; // 100 unidades = 2 grupos de 50
@@ -616,9 +619,11 @@ function pop(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList
 
 /* ---------- Box Mixta de 9: es el producto "caja-mixta" del menú ---------- */
 $("#addBox").addEventListener("click", () => {
-  setQty("caja-mixta", 1); flyCart($("#boxFoto"));
-  toast(L(`${nombre(prodById["caja-mixta"])} agregada a tu pedido`, `${nombre(prodById["caja-mixta"])} added to your order`));
+  const p = prodById["caja-mixta"], opt = elegida($("#boxSel"));
+  setQty(p.id + SEP + opt, 1); flyCart($("#boxFoto"));
+  toast(L(`${nombre(p, opt)} agregada a tu pedido`, `${nombre(p, opt)} added to your order`));
 });
+const pintarBox = () => { $("#boxSel").innerHTML = selSabores(prodById["caja-mixta"], Object.fromEntries($$("#boxSel select").map((x) => ["caja-mixta" + x.name, x.value]))); };
 $("#boxVer").addEventListener("click", () => openCart());
 
 /* ---------- carrusel de sabores ---------- */
@@ -716,7 +721,7 @@ function grid() {
   const elegido = Object.fromEntries($$("#grid select").map((x) => [x.closest(".card").dataset.id + x.name, x.value]));
   $("#grid").innerHTML = PRODUCTS.filter((p) => cat === "all" || p.category === cat).map((p) => `<article class="card${p.wide ? " card--wide" : p.ancha ? " card--ancha" : ""}" data-id="${p.id}">
     <div class="card__media"><div class="fotos">${p.imgs.map((k, i) => pic(k, i ? "" : tx(p.name))).join("")}</div>${p.tag ? `<span class="tag">${esc(tx(p.tag))}</span>` : ""}<span class="cant" aria-hidden="true" hidden></span>${p.imgs.length > 1 ? `<button type="button" class="nfotos" aria-label="${L("Ver otra foto de", "See another photo of")} ${esc(tx(p.name))}">1 / ${p.imgs.length}</button>` : ""}</div>
-    <div class="card__body"><h3>${esc(tx(p.name))}</h3>${p.size ? `<span class="medida">${esc(tx(p.size))}</span>` : ""}<p>${esc(tx(p.desc))}</p>${p.aviso ? `<p class="nota-card">${esc(tx(p.aviso))}</p>` : ""}<div class="card__foot"><div class="precio"></div>${p.options ? `<select aria-label="${L("Opción de", "Option for")} ${esc(tx(p.name))}">${p.options.filter((o) => !o.oculta).map((o) => `<option value="${o.id}"${elegido[p.id] === o.id ? " selected" : ""}>${esc(tx(o.name))}</option>`).join("")}</select>` : ""}${p.deco ? `<label class="sabor"><span>${L("Decoración", "Topping")}</span><select name="deco">${p.deco.map((d, n) => `<option value="${n ? "mini" : ""}"${n && elegido[p.id + "deco"] === "mini" ? " selected" : ""}>${esc(tx(d))}</option>`).join("")}</select></label>` : ""}${p.dos ? [0, 1].map((n) => `<label class="sabor"><span>${L("Sabor", "Flavor")} ${n + 1}</span><select name="${n}">${n ? `<option value="">${L("Solo un sabor", "Just one flavor")}</option>` : ""}${p.dos.map((o) => `<option value="${o.id}"${(elegido[p.id + n] ?? ["choco-pistacho", "pistacho"][n]) === o.id ? " selected" : ""}>${esc(tx(o.name))}</option>`).join("")}</select></label>`).join("") : ""}<div class="ctl"></div></div></div></article>`).join("");
+    <div class="card__body"><h3>${esc(tx(p.name))}</h3>${p.size ? `<span class="medida">${esc(tx(p.size))}</span>` : ""}<p>${esc(tx(p.desc))}</p>${p.aviso ? `<p class="nota-card">${esc(tx(p.aviso))}</p>` : ""}<div class="card__foot"><div class="precio"></div>${p.options ? `<select aria-label="${L("Opción de", "Option for")} ${esc(tx(p.name))}">${p.options.filter((o) => !o.oculta).map((o) => `<option value="${o.id}"${elegido[p.id] === o.id ? " selected" : ""}>${esc(tx(o.name))}</option>`).join("")}</select>` : ""}${p.deco ? `<label class="sabor"><span>${L("Decoración", "Topping")}</span><select name="deco">${p.deco.map((d, n) => `<option value="${n ? "mini" : ""}"${n && elegido[p.id + "deco"] === "mini" ? " selected" : ""}>${esc(tx(d))}</option>`).join("")}</select></label>` : ""}${p.dos ? selSabores(p, elegido) : ""}<div class="ctl"></div></div></div></article>`).join("");
   $$(".fotos").forEach((f) => f.addEventListener("scroll", () => { const b = $(".nfotos", f.parentElement); if (b) b.textContent = `${Math.round(f.scrollLeft / f.clientWidth) + 1} / ${f.children.length}`; }, { passive: true }));
   cards();
 }
@@ -748,7 +753,7 @@ function setQty(k, d, card) {
 function badges() { const n = count(); $("#cartCount").textContent = $("#fabCount").textContent = n; $("#fab").hidden = !n; }
 function render() {
   save();
-  const nb = st.cart["caja-mixta"] || 0;
+  const nb = qtyOf("caja-mixta");
   $("#boxPrecio").textContent = label(prodById["caja-mixta"].price);
   $("#boxEn").hidden = !nb; $("#boxN").textContent = nb;
   cards();
@@ -800,7 +805,7 @@ form.addEventListener("change", (e) => { if (e.target.name === "entrega") { entr
 form.addEventListener("input", (e) => { e.target.removeAttribute("aria-invalid"); $("#error").textContent = ""; });
 function mensaje(v) {
   const M = [];
-  Object.entries(st.cart).forEach(([k, q]) => { const { p, opt } = parse(k), s = subtotal(p, opt, q); M.push(`• ${q}x ${nombre(p, opt)} (${s === null ? label(s) : money(s)})`); if (p.id === "caja-mixta") M.push(`   – ${L("Cada caja", "Each box")}: ${tx(p.desc)}`); });
+  Object.entries(st.cart).forEach(([k, q]) => { const { p, opt } = parse(k), s = subtotal(p, opt, q); M.push(`• ${q}x ${nombre(p, opt)} (${s === null ? label(s) : money(s)})`); });
   const regalo = v.modo === "regalo", pick = v.entrega === "pickup";
   return [L("¡Hola, Cleny Alfajores! Quiero hacer este pedido:", "Hi, Cleny Alfajores! I'd like to place this order:"), "", ...M, "",
     `*${L("Nombre", "Name")}:* ${v.nombre}`, pick ? `*Pick up:* ${new Date(v.cuando).toLocaleString(L("es-US", "en-US"), { weekday: "long", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" })}` : `*${L("Envío a", "Ship to")}:* ${v.destino}`, regalo ? L("*Es un regalo:* Sí", "*It's a gift:* Yes") : null,
@@ -927,7 +932,7 @@ function idioma(l) {
   $("#waLink").href = waUrl(L("¡Hola, Cleny Alfajores! Quiero información para un pedido especial.", "Hi, Cleny Alfajores! I'd like information about a special order."));
   $("#cotizar").href = waUrl(L("¡Hola, Cleny Alfajores! Quiero cotizar alfajores personalizados para un evento.", "Hi, Cleny Alfajores! I'd like a quote for custom alfajores for an event."));
   $("#toast").classList.remove("is-on"); $("#error").textContent = ""; $("#waFallback").hidden = true;
-  textosCarrusel(); filtros(); show(cur, true); grid(); render();
+  textosCarrusel(); filtros(); show(cur, true); pintarBox(); grid(); render();
 }
 $("#lang").addEventListener("click", () => idioma(lang === "es" ? "en" : "es"));
 idioma("es");
