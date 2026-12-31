@@ -292,6 +292,13 @@ body,.aviso48,.mesa__arco,.marca,.custom,.trust,.flavors{background:var(--rosa1)
 .custom .btn--linea,.tags li{background:#fff}
 .marca__pic + .reveal{text-align:center;display:grid;justify-items:center} .marca__pic + .reveal>p{margin-inline:auto}
 .historia{max-width:460px;margin:0 0 22px;padding:20px 22px;border-radius:var(--r-sm);background:#fff;border:1.5px solid var(--rosa2);font-size:.95rem;line-height:1.5;text-wrap:pretty} .historia p{margin:0;font-size:inherit;max-width:none} .historia p+p{margin-top:8px}
+/* sabores con foto para la Box Mixta */
+.mixta__sel{grid-template-columns:repeat(3,1fr);gap:8px} .mixta__max{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%} .mixta__max b{white-space:nowrap}
+.sab{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;padding:10px 4px;border:2px solid transparent;border-radius:var(--r-sm);background:none;font-weight:600;font-size:.82rem;line-height:1.2;text-align:center;text-wrap:balance;transition:border-color .2s,background-color .2s}
+.sab img{width:min(100%,84px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px var(--blush)}
+.sab[aria-pressed=true]{border-color:var(--mocha);background:var(--rosa1)} .sab[aria-pressed=true]::after{content:"✓";position:absolute;top:6px;right:6px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--mocha);color:var(--ivory);font-size:.82rem;font-weight:700}
+.info__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px} #mixVer{margin-top:6px} #info .btn--linea{background:#fff;border-color:var(--blush)}
+@media(min-width:860px){.info__btns{justify-content:inherit}.mixta .btn{justify-self:start}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -377,7 +384,8 @@ body,.aviso48,.mesa__arco,.marca,.custom,.trust,.flavors{background:var(--rosa1)
       <div class="stage" id="stage"><p class="counter"><b id="cIdx">01</b> / <span id="cTot"></span></p><div id="slides"></div><p class="hint" id="hint" aria-hidden="true"></p></div>
       <div class="info" id="info">
         <h3 id="fName"></h3><ul class="tags" id="fTags"></ul><p id="fDesc"></p>
-        <div><button class="btn btn--cacao" id="verSabor" type="button"></button></div>
+        <div class="info__btns"><button class="btn btn--cacao" id="mixSabor" type="button"></button><button class="btn btn--linea" id="verSabor" type="button"></button></div>
+        <button class="link" id="mixVer" type="button" hidden></button>
       </div>
       <div class="dots" id="dots" role="group" aria-label="Ir a un sabor" data-en-label="Go to a flavor"></div>
     </div>
@@ -389,7 +397,7 @@ body,.aviso48,.mesa__arco,.marca,.custom,.trust,.flavors{background:var(--rosa1)
       <div class="mixta__info">
         <h2 id="boxT" data-en="Mixed Box of 9 alfajores">Box Mixta de 9 alfajores</h2>
         <p class="mixta__sub" data-en="2.1 in · Made and filled with lots of love">2.1 pulgadas · Hechos y rellenos con mucho amor</p>
-        <p class="mixta__max" data-en="Choose up to 3 flavors.">Elige máximo 3 sabores.</p>
+        <p class="mixta__max"><span data-en="Tap to choose up to 3 flavors.">Toca y elige máximo 3 sabores.</span> <b id="boxCuenta" aria-live="polite"></b></p>
         <div class="mixta__sel" id="boxSel"></div>
         <p class="mixta__precio" id="boxPrecio">$55</p>
         <button class="btn btn--oro" id="addBox" type="button" data-en="Add to cart">Agregar al carrito</button>
@@ -539,7 +547,7 @@ const PRODUCTS = [
   { id: "flor", name: ["Alfajor con flor comestible", "Alfajor with edible flower"], size: GENERAL, category: "alfajores", price: 6, imgs: ["c-flor"], ancha: true, desc: ["Flor comestible natural, caramel spread y coco, en su sobre con sello de corazón. Individual.", "Natural edible flower, caramel spread and coconut, in a pouch with a heart seal. Individual."] },
   { id: "fiesta", name: ["Alfajores para fiestas", "Party alfajores"], category: "personalizados", price: "Consultar", imgs: ["c-fiesta"], desc: ["Con el nombre y el diseño de tu fiesta, y un borde de brillo dorado.", "With your party's name and design, and a golden shimmer edge."] },
   { id: "cupula", name: ["Alfajor en cúpula", "Alfajor in a dome"], category: "personalizados", price: "Consultar", imgs: ["c-cupula"], desc: ["Individual, en cúpula transparente con base dorada. Un detalle para cada invitado.", "Individually packed in a clear dome with a golden base. A favor for every guest."] },
-  { id: "caja-mixta", name: ["Box Mixta de 9 alfajores", "Mixed Box of 9 alfajores"], size: GENERAL, category: "cajas", price: 55, imgs: ["c-mixta"], carrito: true, ancha: true, max: 3, def: ["tradicional", "chocolate", "pistacho"], dos: [{ id: "tradicional", name: ["Tradicional", "Traditional"] }, { id: "chocolate", name: ["Chocolate", "Chocolate"] }, { id: "pistacho", name: ["Pistacho", "Pistachio"] }, { id: "nuez", name: ["Nuez", "Walnut"] }], desc: ["9 alfajores surtidos. Elige máximo 3 sabores.", "9 assorted alfajores. Choose up to 3 flavors."] },
+  { id: "caja-mixta", name: ["Box Mixta de 9 alfajores", "Mixed Box of 9 alfajores"], size: GENERAL, category: "cajas", price: 55, imgs: ["c-mixta"], carrito: true, ancha: true, max: 3, def: ["coco", "chocolate", "pistacho"], dos: SABORES, desc: ["9 alfajores surtidos. Elige máximo 3 sabores.", "9 assorted alfajores. Choose up to 3 flavors."] },
   { id: "caja-10", name: ["Caja de 10 alfajores", "Box of 10 alfajores"], size: GENERAL, category: "cajas", price: 35, imgs: ["c-diez", "c-diez2"], desc: ["Tradicionales con y sin coco, y decorados con flores de pistacho y almendras.", "Traditional with and without coconut, plus some decorated with pistachio and almond flowers."] },
   { id: "torta", name: ["Torta alfajor", "Alfajor cake"], category: "tortas", price: 35, imgs: ["c-torta2"], options: [{ id: "entera", name: ["Entera", "Whole cake"], price: 35 }, { id: "porcion", name: ["En porciones", "By the slice"], price: "Consultar" }], desc: ["Un alfajor gigante relleno de caramel spread y coronado con 10 mini alfajores. Entera (6 pulgadas) o en porciones.", "A giant alfajor filled with caramel spread and topped with 10 mini alfajores. Whole (6 inches) or by the slice."] },
   { id: "pucada", name: ["Torta pucada", "Pucada cake"], category: "tortas", price: 45, imgs: ["torta-pucada"], ancha: true, desc: ["Torta alfajor cubierta de coco, con copos de caramel spread y mini alfajores encima.", "Alfajor cake covered in coconut, topped with caramel spread and mini alfajores."] },
@@ -603,7 +611,7 @@ const parse = (k) => { const [id, opt = ""] = k.split(SEP); return { id, opt, p:
 let st = { cart: {}, nombre: "" };
 try {
   const s = JSON.parse(localStorage.getItem(KEY)) || {};
-  Object.entries(s.cart || {}).forEach(([k, q]) => { const { p, opt } = parse(k); if (p && (p.options || p.dos ? optOf(p, opt) : !opt) && q > 0) st.cart[k] = Math.min(99, q | 0); });
+  Object.entries(s.cart || {}).forEach(([k, q]) => { if (k.startsWith("caja-mixta::")) k = "caja-mixta::" + k.slice(12).split("+").map((x) => (x === "tradicional" ? "coco" : x)).sort().join("+"); const { p, opt } = parse(k); if (p && (p.options || p.dos ? optOf(p, opt) : !opt) && q > 0) st.cart[k] = Math.min(99, q | 0); });
   st.nombre = String(s.nombre || "");
 } catch (_) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (_) {} };
@@ -621,12 +629,33 @@ function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add
 function pop(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
 
 /* ---------- Box Mixta de 9: es el producto "caja-mixta" del menú ---------- */
+let mix = []; // sabores elegidos para la Box Mixta (en el carrusel o en la sección de la caja)
+const boxMax = prodById["caja-mixta"].max;
+function pintarBox() {
+  const foco = document.activeElement && document.activeElement.dataset.mix;
+  $("#boxSel").innerHTML = SABORES.map((f) => `<button type="button" class="sab" data-mix="${f.id}" aria-pressed="${mix.includes(f.id)}">${pic(f.img)}<span>${esc(tx(f.name))}</span></button>`).join("");
+  $("#boxCuenta").textContent = `${mix.length} ${L("de", "of")} ${boxMax}`;
+  if (foco && $(`#boxSel [data-mix="${foco}"]`)) $(`#boxSel [data-mix="${foco}"]`).focus({ preventScroll: true });
+  botonMix();
+}
+function botonMix() { // botón del carrusel para el sabor que se está viendo
+  const si = mix.includes(SABORES[cur].id), el = $("#mixSabor");
+  el.textContent = si ? L("✓ En tu Box Mixta", "✓ In your Mixed Box") : L("Elegir para mi Box Mixta", "Pick for my Mixed Box"); el.setAttribute("aria-pressed", si);
+  $("#mixVer").hidden = !mix.length; $("#mixVer").textContent = `${L("Ver mi Box Mixta", "See my Mixed Box")} (${mix.length} ${L("de", "of")} ${boxMax})`;
+}
+function elegirMix(id) {
+  if (mix.includes(id)) mix = mix.filter((x) => x !== id);
+  else if (mix.length >= boxMax) return toast(L("Ya elegiste 3 sabores. Quita uno para cambiarlo.", "You already picked 3 flavors. Remove one to change it."));
+  else { mix.push(id); if (mix.length === boxMax) toast(L("¡Listo! Ya elegiste tus 3 sabores.", "All set! You picked your 3 flavors.")); }
+  pintarBox();
+}
+$("#boxSel").addEventListener("click", (e) => { const x = e.target.closest("[data-mix]"); if (x) elegirMix(x.dataset.mix); });
 $("#addBox").addEventListener("click", () => {
-  const p = prodById["caja-mixta"], opt = elegida($("#boxSel"));
+  if (!mix.length) return toast(L("Elige al menos 1 sabor para tu Box Mixta.", "Pick at least 1 flavor for your Mixed Box."));
+  const p = prodById["caja-mixta"], opt = [...mix].sort().join("+");
   setQty(p.id + SEP + opt, 1); flyCart($("#boxFoto"));
   toast(L(`${nombre(p, opt)} agregada a tu pedido`, `${nombre(p, opt)} added to your order`));
 });
-const pintarBox = () => { $("#boxSel").innerHTML = selSabores(prodById["caja-mixta"], Object.fromEntries($$("#boxSel select").map((x) => ["caja-mixta" + x.name, x.value]))); };
 $("#boxVer").addEventListener("click", () => openCart());
 
 /* ---------- carrusel de sabores ---------- */
@@ -656,7 +685,7 @@ function show(i, first) {
   const f = SABORES[cur];
   $("#cIdx").textContent = String(cur + 1).padStart(2, "0"); $("#fName").textContent = tx(f.name); $("#fDesc").textContent = tx(f.desc);
   $("#verSabor").textContent = f.ver === "caja-mixta" ? L("Ver la Box Mixta", "See the Mixed Box") : L("Comprar por unidad", "Buy individually");
-  $("#fTags").innerHTML = [...f.tags, GENERAL].map((t) => `<li>${esc(tx(t))}</li>`).join(""); hint();
+  $("#fTags").innerHTML = [...f.tags, GENERAL].map((t) => `<li>${esc(tx(t))}</li>`).join(""); hint(); botonMix();
   if (!first) { const el = $("#info"); el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); }
 }
 /* Gira solo cada GIRO ms. Al tocar un sabor se detiene; vuelve a girar después de ESPERA ms. */
@@ -690,6 +719,8 @@ $("#sabores").addEventListener("keydown", (e) => { const d = { ArrowRight: 1, Ar
 }
 
 // lleva al sabor en "Alfajores por unidad"; el tradicional se vende como Maxialfajor
+$("#mixSabor").addEventListener("click", () => { detener(); elegirMix(SABORES[cur].id); });
+$("#mixVer").addEventListener("click", () => { detener(); $("#armar").scrollIntoView(); });
 $("#verSabor").addEventListener("click", () => {
   const f = SABORES[cur]; detener();
   if (f.ver === "caja-mixta") return $("#armar").scrollIntoView();
