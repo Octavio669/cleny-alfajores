@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cleny Alfajores · Alfajores personalizados · Envíos a todo EE. UU.</title>
 <meta name="description" content="Alfajores personalizados con tu logo para eventos, aniversarios y fiestas, tortas en capas y cajas de regalo rellenas de caramel spread. Pide por WhatsApp. Envíos a todo EE. UU." data-en-content="Custom alfajores with your logo for events, anniversaries and parties, layered cakes and gift boxes filled with caramel spread. Order on WhatsApp. Shipping across the U.S.">
-<meta name="theme-color" content="#f7f2ec">
+<meta name="theme-color" content="#fdf5f4">
 <meta property="og:title" content="Cleny Alfajores · Alfajores personalizados">
 <meta property="og:description" content="Envíos a todo EE. UU. • Empaques listos para regalar">
 <meta property="og:type" content="website">
@@ -285,6 +285,9 @@ main:focus,section:focus,.drawer:focus{outline:none}
 .card .nota-card{margin:0 0 14px;padding:12px 14px;border-radius:var(--r-sm);background:var(--rosa1);border:1.5px solid var(--blush);font-weight:700;line-height:1.35;text-wrap:balance}
 .sabor{display:grid;gap:4px;font-weight:600;font-size:.9rem}
 @media(min-width:700px) and (max-width:999px){.card[data-id=flor-coco]{grid-column:span 2}}
+/* fondo rosado continuo: del arco de la pantalla principal hasta "Elige tus sabores" */
+body,.aviso48,.mesa__arco,.marca,.custom,.trust,.flavors{background:var(--rosa1)}
+.custom .btn--linea,.tags li{background:#fff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -490,11 +493,11 @@ const FLAVORS = [
   { id: "coco", name: ["Tradicional con coco", "Traditional with coconut"], img: "c-trad", tags: [["El más vendido", "Best seller"], ["Coco", "Coconut"]], short: ["El clásico con borde de coco", "The classic, with a coconut edge"], desc: ["Tapas suaves, caramel spread y el borde cubierto de coco.", "Soft cookies, caramel spread and an edge covered in coconut."] },
   { id: "choco-pistacho", price: 7, name: ["Chocolate y pistacho", "Chocolate & pistachio"], img: "chopis", inside: "chopis2", tags: [["Bañado en chocolate", "Chocolate dipped"], ["Pistacho", "Pistachio"]], short: ["Bañado en chocolate", "Chocolate dipped"], desc: ["Caramel spread con pistachos enteros, baño de chocolate y lluvia de pistacho.", "Caramel spread with whole pistachios, dipped in chocolate and sprinkled with pistachio."] },
   { id: "choco-nuez", price: 7, name: ["Nuez cubierta de chocolate", "Chocolate-covered walnut"], img: "nuezchoco", inside: "chonuez2", tags: [["Bañado en chocolate", "Chocolate dipped"], ["Nuez", "Walnut"]], short: ["Bañado en chocolate", "Chocolate dipped"], desc: ["Caramel spread con trozos de nuez, baño de chocolate y una nuez coronándolo.", "Caramel spread with walnut pieces, dipped in chocolate and topped with a walnut."] },
-  { id: "pistacho", price: 7, name: ["Pistacho crocante", "Crunchy pistachio"], img: "pistc", inside: "pistc2", tags: [["Borde crocante", "Crunchy edge"], ["Pistacho", "Pistachio"]], short: ["Borde de pistacho troceado", "Chopped pistachio edge"], desc: ["Corazón de pistachos, caramel spread y el borde rebozado en pistacho troceado.", "A pistachio center, caramel spread and an edge rolled in chopped pistachio."] },
+  { id: "pistacho", price: 7, name: ["Pistacho crocante", "Crunchy pistachio"], img: "pistc", inside: "pistc2", tags: [["Borde crocante", "Crunchy edge"], ["Pistacho", "Pistachio"]], short: ["Borde de pistacho troceado", "Chopped pistachio edge"], desc: ["Rellenos de crema de pistacho y caramel spread.", "Filled with pistachio cream and caramel spread."] },
   { id: "merengue", price: 7, name: ["Merengue", "Meringue"], img: "merengue", tags: [["Merengue", "Meringue"], ["Chocolate", "Chocolate"]], short: ["Merengue y chocolate", "Meringue and chocolate"], desc: ["Caramel spread, merengue y chocolate sobre una base de galleta.", "Caramel spread, meringue and chocolate on a cookie base."] },
   { id: "nuez-crocante", price: 7, name: ["Nuez crocante", "Crunchy walnut"], img: "nuezc", inside: "nuezc2", tags: [["Borde crocante", "Crunchy edge"], ["Nuez", "Walnut"]], short: ["Borde de nuez troceada", "Chopped walnut edge"], desc: ["Nueces en el centro y en el borde, con caramel spread en cada bocado.", "Walnuts in the center and around the edge, with caramel spread in every bite."] },
   { id: "almendra", price: 7, name: ["Almendra", "Almond"], img: "almendra", tags: [["Clásico", "Classic"], ["Almendra", "Almond"]], short: ["Con láminas de almendra", "With sliced almonds"], desc: ["Tapas suaves con láminas de almendra y una capa generosa de caramel spread.", "Soft cookies with sliced almonds and a generous layer of caramel spread."] },
-  { id: "nuez", price: 7, name: ["Nuez", "Walnut"], img: "nuez", tags: [["Clásico", "Classic"], ["Nuez", "Walnut"]], short: ["Con nueces encima", "Topped with walnuts"], desc: ["Tapas suaves con nueces por encima y una capa generosa de caramel spread.", "Soft cookies topped with walnuts and a generous layer of caramel spread."] },
+  { id: "nuez", price: 7, name: ["Nuez", "Walnut"], img: "nuez", tags: [["Clásico", "Classic"], ["Nuez", "Walnut"]], short: ["Con nueces encima", "Topped with walnuts"], desc: ["Rellenos de caramel spread y trocitos de nuez.", "Filled with caramel spread and chopped walnuts."] },
 ];
 
 // "ver" = tarjeta del menú donde se compra, para los sabores que no se venden en "Alfajores por unidad"
