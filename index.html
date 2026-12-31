@@ -292,6 +292,10 @@ main:focus,section:focus,.drawer:focus{outline:none}
 /* empaque */
 .empaque{background:#fff;padding:72px 20px} .empaque__in{max-width:1040px;margin:0 auto;display:grid;overflow:hidden;border-radius:var(--r);background:var(--ivory)} .empaque img{width:100%;height:100%;object-fit:cover} .empaque__in>div{padding:28px 24px 32px} .empaque h2{font-size:clamp(2.2rem,9vw,3.4rem)} .empaque p{margin:12px 0 0;max-width:42ch;font-size:1.05rem}
 @media(min-width:760px){.empaque{padding:88px 4vw}.empaque__in{grid-template-columns:1fr 1.1fr;align-items:center}.empaque__in>div{padding:40px 48px}}
+/* toque de Blush Nude en la pantalla principal */
+.mesa::before{content:"";position:absolute;left:50%;bottom:6%;width:min(150vw,1500px);height:125%;transform:translateX(-46%);background:radial-gradient(closest-side,rgba(213,183,175,.62),rgba(213,183,175,.3) 52%,transparent);pointer-events:none}
+.hero .aviso{background:#f8f1ef;border-color:var(--blush)} .hero .aviso i{background:var(--blush)}
+.hero>*{position:relative} .hero>:not(.mesa){z-index:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
