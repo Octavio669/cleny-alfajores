@@ -284,6 +284,7 @@ main:focus,section:focus,.drawer:focus{outline:none}
 .card:is([data-id=redonda],[data-id=box-16]) .card__media{background:#fff} .card:is([data-id=redonda],[data-id=box-16]) .fotos img{object-fit:contain}
 .card .nota-card{margin:0 0 14px;padding:12px 14px;border-radius:var(--r-sm);background:var(--rosa1);border:1.5px solid var(--blush);font-weight:700;line-height:1.35;text-wrap:balance}
 .mixta__max{margin:0 0 16px;padding:12px 18px;border-radius:var(--r-sm);background:var(--rosa1);border:1.5px solid var(--blush);font-weight:700} .mixta__sel{width:100%;display:grid;gap:12px;text-align:left}
+.aviso48 .dos{display:grid;gap:4px}
 .sabor{display:grid;gap:4px;font-weight:600;font-size:.9rem}
 @media(min-width:700px) and (max-width:999px){.card[data-id=flor-coco],.card[data-id=corona-navidad]{grid-column:span 2}}
 /* fondo rosado continuo: del arco de la pantalla principal hasta "Elige tus sabores" */
@@ -401,7 +402,7 @@ body,.aviso48,.mesa__arco,.marca,.custom,.trust,.flavors{background:var(--rosa1)
 
   <section class="menu" id="menu">
     <header class="head reveal"><h2 data-en="To gift and celebrate">Para regalar y celebrar</h2><p data-en="Individual alfajores, event packs, boxes, whole or sliced cakes, and seasonal editions.">Alfajores por unidad, paquetes para eventos, cajas, tortas enteras o en porciones y ediciones de temporada.</p></header>
-    <p class="aviso48"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><span data-en="Pick up available. Please place your order at least 48 hours in advance.">Disponible pick up. Haz tu pedido con por lo menos 48 horas de anticipación.</span></p>
+    <p class="aviso48"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><span class="dos"><span data-en="Pick up available. Please place your order at least 48 hours in advance.">Disponible pick up. Haz tu pedido con por lo menos 48 horas de anticipación.</span><span data-en="Orders ship on Mondays.">Los envíos se hacen los lunes.</span></span></p>
     <div class="filters" id="filters" role="group" aria-label="Categorías" data-en-label="Categories"></div>
     <div class="grid" id="grid"></div>
     <p class="temporada"><strong data-en="Seasonal editions">Ediciones de temporada</strong><span data-en="Our wreaths and black cakes are made for Thanksgiving and Christmas. Message us early to reserve yours.">Las coronas y tortas negras se preparan para Acción de Gracias y Navidad. Escríbenos con anticipación para apartar la tuya.</span></p>
@@ -423,6 +424,7 @@ body,.aviso48,.mesa__arco,.marca,.custom,.trust,.flavors{background:var(--rosa1)
           <li><div><strong data-en="Send your order on WhatsApp">Envía tu pedido por WhatsApp</strong><p data-en="We get it neatly organized, with your flavors, your city and your gift note.">Nos llega ordenado, con tus sabores, tu ciudad y tu dedicatoria.</p></div></li>
           <li><div><strong data-en="We confirm and ship">Confirmamos y enviamos</strong><p data-en="We reply with the total, the shipping cost and the date. It arrives in gift-ready packaging.">Te respondemos con el total, el envío y la fecha. Llega en un empaque listo para regalar.</p></div></li>
         </ol>
+      <p class="pickup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.500" cy="18" r="2"/></svg><span><strong data-en="Shipping">Envíos</strong><span data-en="Orders ship on Mondays.">Los envíos se hacen los lunes.</span></span></p>
       <p class="pickup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><span><strong>Pick up</strong><span data-en="Pick up available. Please place your order at least 48 hours in advance.">Disponible pick up. Haz tu pedido con por lo menos 48 horas de anticipación.</span></span></p>
       </div>
       <div class="contacto reveal">
@@ -453,7 +455,7 @@ body,.aviso48,.mesa__arco,.marca,.custom,.trust,.flavors{background:var(--rosa1)
         <label><input type="radio" name="modo" value="regalo"><span data-en="It's a gift">Es un regalo</span></label></fieldset>
       <label class="field" id="dedField" hidden><span data-en="Gift note (optional)">Dedicatoria (opcional)</span><textarea name="ded" rows="2" maxlength="300" placeholder="Ej. Feliz cumpleaños, mamá. Te quiero." data-en-ph="E.g. Happy birthday, Mom. Love you."></textarea></label>
       <label class="field"><span data-en="Your name">Tu nombre</span><input name="nombre" id="fNombre" autocomplete="name" placeholder="Ej. María Pérez" data-en-ph="E.g. Mary Smith" aria-describedby="error"></label>
-      <p class="aviso48"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><span data-en="Pick up available. Please place your order at least 48 hours in advance.">Disponible pick up. Haz tu pedido con por lo menos 48 horas de anticipación.</span></p>
+      <p class="aviso48"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></svg><span class="dos"><span data-en="Pick up available. Please place your order at least 48 hours in advance.">Disponible pick up. Haz tu pedido con por lo menos 48 horas de anticipación.</span><span data-en="Orders ship on Mondays.">Los envíos se hacen los lunes.</span></span></p>
       <fieldset class="modo"><legend data-en="How do you want to get it?">¿Cómo lo quieres recibir?</legend>
         <label><input type="radio" name="entrega" value="envio" checked><span data-en="Shipping">Envío</span></label>
         <label><input type="radio" name="entrega" value="pickup"><span>Pick up</span></label></fieldset>
