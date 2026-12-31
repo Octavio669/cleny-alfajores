@@ -263,6 +263,8 @@ main:focus,section:focus,.drawer:focus{outline:none}
 .mesa::before{content:"";position:absolute;left:50%;bottom:6%;width:min(150vw,1500px);height:125%;transform:translateX(-46%);background:radial-gradient(closest-side,rgba(213,183,175,.62),rgba(213,183,175,.3) 52%,transparent);pointer-events:none}
 .hero .aviso{background:#f8f1ef;border-color:var(--blush)} .hero .aviso i{background:var(--blush)}
 .hero>*{position:relative} .hero>:not(.mesa){z-index:1}
+/* rosado muy claro detrás de Cleny, con entrada y salida suaves */
+.marca{background:linear-gradient(180deg,var(--papel),#fceeef 110px,#fceeef calc(100% - 110px),var(--papel))}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -314,7 +316,7 @@ main:focus,section:focus,.drawer:focus{outline:none}
   <section class="marca">
     <div class="marca__in">
       <div class="marca__pic reveal"><img data-m="cleny" alt="Cleny, sonriente, con una de sus tortas alfajor" data-en-alt="Cleny smiling with one of her alfajor cakes" width="622" height="1039"><img class="s" data-m="sello" alt="" width="520" height="520"></div>
-      <div class="reveal"><h2 data-en="Behind every box, <span class='oro'>Cleny.</span>">Detrás de cada caja, <span class="oro">Cleny.</span></h2><p data-en="Artisan alfajores made for gifting, celebrating or treating yourself. You choose the flavors, we get the box ready to surprise.">Alfajores artesanales pensados para regalar, celebrar o darte un gusto. Tú eliges los sabores, nosotros la dejamos lista para sorprender.</p><a class="btn btn--cacao" href="#armar" data-en="See the Mixed Box">Ver la Box Mixta</a></div>
+      <div class="reveal"><h2 data-en="Behind every box, <span class='oro'>Cleny.</span>">Detrás de cada caja, <span class="oro">Cleny.</span></h2><p data-en="Artisan alfajores made for gifting, celebrating or treating yourself. We get the box ready to surprise.">Alfajores artesanales pensados para regalar, celebrar o darte un gusto. Nosotros la dejamos lista para sorprender.</p><a class="btn btn--cacao" href="#armar" data-en="See the Mixed Box">Ver la Box Mixta</a></div>
     </div>
   </section>
 
